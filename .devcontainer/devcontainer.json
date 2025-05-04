@@ -1,0 +1,28 @@
+{
+  "name": "rust-build",
+  "dockerComposeFile": [
+    "docker-compose.yaml"
+  ],
+  "service": "build",
+  "workspaceFolder": "/workspace",
+  "shutdownAction": "stopCompose",
+  "containerUser": "${localEnv:USER}",
+  "forwardPorts": [
+    8080
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "eamodio.gitlens",
+        "editorconfig.editorconfig",
+        "seatonjiang.gitmoji-vscode",
+        "ms-azuretools.vscode-docker",
+        "rust-lang.rust-analyzer",
+        "tamasfe.even-better-toml",
+        "fill-labs.dependi",
+        "usernamehw.errorlens",
+        "dioxuslabs.dioxus"
+      ]
+    }
+  }
+}

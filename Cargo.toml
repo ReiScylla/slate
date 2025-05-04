@@ -1,0 +1,22 @@
+[workspace.package]
+name = "gaia"
+version = "0.1.0"
+edition = "2024"
+
+[profile]
+
+[profile.wasm-dev]
+inherits = "dev"
+opt-level = 1
+
+[profile.server-dev]
+inherits = "dev"
+
+[profile.android-dev]
+inherits = "dev"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[workspace]
+resolver = "2"
+members = ["gitlab-get", "landing-bay"]
