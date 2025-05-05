@@ -17,7 +17,7 @@ include:
 
 check-format:
   stage: lint
-  image: alpine:latest
+  image: rust:latest
   tags:
     - docker
   script:

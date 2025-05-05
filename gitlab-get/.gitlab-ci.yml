@@ -4,7 +4,7 @@ spec:
 ---
 build-$[[ inputs.project_name ]]:
   stage: build
-  image: alpine:latest
+  image: rust:latest
   tags:
     - docker
   script:
@@ -15,7 +15,7 @@ build-$[[ inputs.project_name ]]:
 
 package-$[[ inputs.project_name ]]:
   stage: package
-  image: alpine:latest
+  image: rust:latest
   tags:
     - docker
   needs: ["build-$[[ inputs.project_name ]]"]

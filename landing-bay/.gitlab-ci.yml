@@ -4,7 +4,7 @@ spec:
 ---
 build_$[[ inputs.project_name ]]:
   stage: build
-  image: alpine:latest
+  image: rust:latest
   tags:
     - docker
   script:
