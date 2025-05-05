@@ -19,5 +19,5 @@ RUN useradd -ms /bin/bash $USERNAME
 
 USER $USERNAME
 RUN cargo install cargo-binstall && \
-  cargo binstall dioxus-cli \
+  cargo binstall dioxus-cli && \
   rustup component add rustfmt
