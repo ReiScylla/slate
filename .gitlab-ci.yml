@@ -4,6 +4,7 @@ default:
 stages:
   - lint
   - build
+  - package
   - publish
 
 include:
