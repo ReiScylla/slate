@@ -13,3 +13,7 @@ include:
   - local: landing-bay/.gitlab-ci.yml
     inputs:
       project_name: landing-bay
+
+check-format:
+  script:
+    - cargo fmt --check
