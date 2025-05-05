@@ -1,0 +1,19 @@
+spec:
+  inputs:
+    project_name:
+---
+lint_$[[ inputs.project_name ]]:
+  stage: build
+  script: -|
+    cargo build --package
+  artifacts:
+    paths:
+      - target
+
+build_$[[ inputs.project_name ]]:
+  stage: build
+  script: -|
+    cargo build --package $[[ inputs.project_name ]]
+  artifacts:
+    paths:
+      - target

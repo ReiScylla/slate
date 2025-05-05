@@ -1,0 +1,15 @@
+default:
+  image: public.ecr.aws/docker/library/rust:bookworm
+
+stages:
+  - lint
+  - build
+  - publish
+
+include:
+  - local: gitlab-get/.gitlab-ci.yml
+    inputs:
+      project_name: gitlab-get
+  - local: landing-bay/.gitlab-ci.yml
+    inputs:
+      project_name: landing-bay
