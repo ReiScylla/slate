@@ -21,7 +21,9 @@
         "tamasfe.even-better-toml",
         "fill-labs.dependi",
         "usernamehw.errorlens",
-        "dioxuslabs.dioxus"
+        "dioxuslabs.dioxus",
+        "redhat.vscode-yaml",
+        "gitlab.gitlab-workflow"
       ]
     }
   }
