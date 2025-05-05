@@ -15,5 +15,6 @@ include:
       project_name: landing-bay
 
 check-format:
+  stage: lint
   script:
     - cargo fmt --check
