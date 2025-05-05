@@ -5,7 +5,7 @@ spec:
 build_$[[ inputs.project_name ]]:
   stage: build
   script:
-    - cargo build --package $[[ inputs.project_name ]]
+    - cargo build --package $[[ inputs.project_name ]] --release
   artifacts:
     paths:
       - target
