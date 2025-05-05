@@ -4,6 +4,8 @@ spec:
 ---
 build_$[[ inputs.project_name ]]:
   stage: build
+  tags:
+    - docker
   script:
     - cargo build --package $[[ inputs.project_name ]] --release
   artifacts:

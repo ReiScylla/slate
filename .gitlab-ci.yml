@@ -17,6 +17,8 @@ include:
 
 check-format:
   stage: lint
+  tags:
+    - docker
   script:
     - rustup component add rustfmt
     - cargo fmt --check

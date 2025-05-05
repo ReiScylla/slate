@@ -4,6 +4,8 @@ spec:
 ---
 build-$[[ inputs.project_name ]]:
   stage: build
+  tags:
+    - docker
   script:
     - cargo build --package $[[ inputs.project_name ]] --release
   artifacts:
@@ -12,6 +14,8 @@ build-$[[ inputs.project_name ]]:
 
 package-$[[ inputs.project_name ]]:
   stage: package
+  tags:
+    - docker
   needs: ["build-$[[ inputs.project_name ]]"]
   script:
     - cargo install --bin gitlab-get --root ./target/install --path=$[[ inputs.project_name ]]
@@ -22,6 +26,8 @@ package-$[[ inputs.project_name ]]:
 publish-$[[ inputs.project_name ]]:
   stage: publish
   image: docker
+  tags:
+    - docker
   needs: ["package-$[[ inputs.project_name ]]"]
   script:
     - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
