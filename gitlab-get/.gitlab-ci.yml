@@ -27,7 +27,10 @@ package-$[[ inputs.project_name ]]:
 
 publish-$[[ inputs.project_name ]]:
   stage: publish
-  image: docker:dind
+  image: docker
+  services:
+    - name: docker:dind
+      alias: docker
   tags:
     - docker
   needs: ["package-$[[ inputs.project_name ]]"]
