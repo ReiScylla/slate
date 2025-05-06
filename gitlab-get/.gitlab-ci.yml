@@ -27,7 +27,7 @@ package-$[[ inputs.project_name ]]:
 
 publish-$[[ inputs.project_name ]]:
   stage: publish
-  image: docker:dind-rootless
+  image: docker:dind
   tags:
     - docker
   needs: ["package-$[[ inputs.project_name ]]"]
