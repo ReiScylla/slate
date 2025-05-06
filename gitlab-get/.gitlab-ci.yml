@@ -28,8 +28,8 @@ package-$[[ inputs.project_name ]]:
 publish-$[[ inputs.project_name ]]:
   stage: publish
   image: docker:28.1.1
-variables:
-  DOCKER_HOST: tcp://docker:2376
+  variables:
+    DOCKER_HOST: tcp://docker:2376
   services:
     - name: docker:28.1.1-dind
       alias: docker
