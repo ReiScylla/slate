@@ -27,15 +27,13 @@ package-$[[ inputs.project_name ]]:
 
 publish-$[[ inputs.project_name ]]:
   stage: publish
-  image: docker
+  image: docker:28.1.1
   services:
-    - name: docker:dind
-      alias: docker
+    - name: docker:28.1.1-dind
   tags:
     - docker
   needs: ["package-$[[ inputs.project_name ]]"]
   script:
-    - unset DOCKER_HOST
     - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
     - docker build --tag $[[ inputs.project_name ]]:${CI_JOB_ID} $[[ inputs.project_name ]]
     - docker push $[[ inputs.project_name ]]:${CI_JOB_ID}
