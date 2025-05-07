@@ -20,7 +20,7 @@ package-$[[ inputs.project_name ]]:
     - docker
   needs: ["build-$[[ inputs.project_name ]]"]
   script:
-    - cargo install --bin gitlab-get --root ./target/install --path=$[[ inputs.project_name ]]
+    - cargo install --bin $[[ inputs.project_name ]] --root ./target/install --path=$[[ inputs.project_name ]]
   artifacts:
     paths:
       - target/install
