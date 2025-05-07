@@ -31,6 +31,9 @@ publish-$[[ inputs.project_name ]]:
   services:
     - name: docker:28.1.1-dind
       alias: docker
+  variables:
+    DOCKER_HOST: tcp://docker:2376
+    DOCKER_TLS_CERTDIR: "/certs"
   tags:
     - docker
   needs: ["package-$[[ inputs.project_name ]]"]
