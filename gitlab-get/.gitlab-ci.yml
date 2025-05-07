@@ -34,11 +34,13 @@ publish-$[[ inputs.project_name ]]:
   variables:
     DOCKER_HOST: tcp://docker:2376
     DOCKER_TLS_CERTDIR: "/certs"
+    IMAGE_NAME: ${CI_PROJECT_NAME}/$[[ inputs.project_name ]]
+    IMAGE_TAG: ${CI_JOB_ID}
   tags:
     - docker
   needs: ["package-$[[ inputs.project_name ]]"]
   script:
     - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
-    - docker build --tag $[[ inputs.project_name ]]:${CI_JOB_ID} --file $[[ inputs.project_name ]]/Dockerfile .
-    - docker push $[[ inputs.project_name ]]:${CI_JOB_ID}
+    - docker build --tag ${IMAGE_NAME}:${IMAGE_TAG} --file $[[ inputs.project_name ]]/Dockerfile .
+    - docker push ${IMAGE_NAME}:${IMAGE_TAG}
     # CI_JOB_TOKEN
