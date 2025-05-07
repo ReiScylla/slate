@@ -39,6 +39,6 @@ publish-$[[ inputs.project_name ]]:
   needs: ["package-$[[ inputs.project_name ]]"]
   script:
     - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
-    - docker build --tag $[[ inputs.project_name ]]:${CI_JOB_ID} $[[ inputs.project_name ]]
+    - docker build --tag $[[ inputs.project_name ]]:${CI_JOB_ID} --file $[[ inputs.project_name ]]/Dockerfile .
     - docker push $[[ inputs.project_name ]]:${CI_JOB_ID}
     # CI_JOB_TOKEN
