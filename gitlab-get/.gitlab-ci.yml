@@ -40,6 +40,7 @@ publish-$[[ inputs.project_name ]]:
     - docker
   needs: ["package-$[[ inputs.project_name ]]"]
   script:
+    - echo "${IMAGE_NAME}:${IMAGE_TAG}"
     - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
     - docker build --tag ${IMAGE_NAME}:${IMAGE_TAG} --file $[[ inputs.project_name ]]/Dockerfile .
     - docker push ${IMAGE_NAME}:${IMAGE_TAG}
