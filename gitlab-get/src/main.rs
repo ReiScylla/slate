@@ -25,11 +25,8 @@ async fn project_single(project_name: String) -> String {
 
 #[launch]
 fn rocket() -> _ {
-  rocket::build().mount("/", routes![index])
+  rocket::build().mount(
+    "/",
+    routes![index, project_single, get_projects],
+  )
 }
-
-// fn main() {
-//   let project = gitlab_project::get_project(String::from("reiscylla/cassie"));
-//   println!("{}", project.name);
-//   println!("{}", project.readme_url);
-// }
