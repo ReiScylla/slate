@@ -1,14 +1,14 @@
-mod gitlab_project;
+mod project;
 
 #[macro_use]
 extern crate rocket;
 
 #[get("/")]
 async fn index() -> String {
-  let project = gitlab_project::get_project(
-    "reiscylla/cassie".to_owned(),
-  )
-  .await;
+
+#[get("/project/<project_name>")]
+async fn project_single(project_name: String) -> String {
+  let project = project::get_project(project_name).await;
 
   serde_json::to_string(&project).unwrap()
 }
