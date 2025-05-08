@@ -7,10 +7,6 @@ use serde::{Deserialize, Serialize};
 pub struct Project {
   pub path_with_namespace: String,
 }
-// #[derive(Debug, Serialize, Deserialize)]
-// pub struct Projects {
-//   pub data: std::vec::Vec<Project>,
-// }
 
 pub async fn get_projects(
   user_name: String,
