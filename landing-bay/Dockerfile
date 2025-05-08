@@ -1,12 +1,12 @@
 FROM public.ecr.aws/docker/library/alpine:3.21.3
 
-ENV GAIA_DIR=/opt/gaia
-COPY ../target/install/bin/landing-bay ${GAIA_DIR}/
-COPY ../landing-bay/assets/* ${GAIA_DIR}/assets/
-COPY ../landing-bay/Dioxus.toml ${GAIA_DIR}/
+ENV SLATE_DIR=/opt/slate
+COPY ../target/install/bin/landing-bay ${SLATE_DIR}/
+COPY ../landing-bay/assets/* ${SLATE_DIR}/assets/
+COPY ../landing-bay/Dioxus.toml ${SLATE_DIR}/
 
 EXPOSE 8080
 
-ENV PATH ${GAIA_DIR}:${PATH}
+ENV PATH ${SLATE_DIR}:${PATH}
 
 ENTRYPOINT ["landing-bay"]

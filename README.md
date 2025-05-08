@@ -1,6 +1,6 @@
 # Slate
-[![pipeline status](https://gitlab.com/reiscylla/gaia/badges/main/pipeline.svg)](https://gitlab.com/reiscylla/gaia/-/commits/main)
-[![Latest Release](https://gitlab.com/reiscylla/gaia/-/badges/release.svg)](https://gitlab.com/reiscylla/gaia/-/releases) 
+[![pipeline status](https://gitlab.com/reiscylla/slate/badges/main/pipeline.svg)](https://gitlab.com/reiscylla/slate/-/commits/main)
+[![Latest Release](https://gitlab.com/reiscylla/slate/-/badges/release.svg)](https://gitlab.com/reiscylla/slate/-/releases) 
 
 Personal homepage, written in Rust, to share personal hobbies and projects.
 
