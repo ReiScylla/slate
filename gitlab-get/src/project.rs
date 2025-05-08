@@ -21,8 +21,10 @@ pub async fn get_project(name: String) -> Project {
   info!("Client acquired...");
 
   let readme_path = "README.md".to_owned();
-  let project_info = get_project_info(&client, &name).await;
-  let readme = get_file(&client, &name, readme_path).await;
+  let project_info =
+    query_project_info(&client, &name).await;
+  let readme =
+    query_file(&client, &name, readme_path).await;
 
   println!("test.............");
   println!("{}", readme);
@@ -40,7 +42,7 @@ struct ProjectInfo {
   last_activity_at: String,
 }
 
-async fn get_project_info(
+async fn query_project_info(
   client: &AsyncGitlab,
   project_name: &String,
 ) -> ProjectInfo {
@@ -55,7 +57,7 @@ async fn get_project_info(
   endpoint.query_async(client).await.unwrap()
 }
 
-async fn get_file(
+async fn query_file(
   client: &AsyncGitlab,
   project_name: &String,
   file_path: String,
