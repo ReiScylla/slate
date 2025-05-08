@@ -1,4 +1,4 @@
-# Gaia
+# Slate
 [![pipeline status](https://gitlab.com/reiscylla/gaia/badges/main/pipeline.svg)](https://gitlab.com/reiscylla/gaia/-/commits/main)
 [![Latest Release](https://gitlab.com/reiscylla/gaia/-/badges/release.svg)](https://gitlab.com/reiscylla/gaia/-/releases) 
 
