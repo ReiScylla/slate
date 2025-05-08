@@ -1,17 +1,10 @@
 use gitlab::api::{AsyncQuery, projects};
 use gitlab::{AsyncGitlab, GitlabBuilder};
 use log::info;
-use serde::{Deserialize, Serialize};
+use slate::data::{Project, ProjectInfo};
 
-#[derive(Serialize, Deserialize)]
-pub struct Project {
-  pub url: String,
-  pub last_activity: String,
-  pub readme: String,
-}
 pub async fn get_project(name: String) -> Project {
   info!("Getting project with id: {}", name);
-
   let client =
     GitlabBuilder::new_unauthenticated("gitlab.com")
       .build_async()
@@ -34,12 +27,6 @@ pub async fn get_project(name: String) -> Project {
     url: project_info.web_url,
     last_activity: project_info.last_activity_at,
   }
-}
-
-#[derive(Debug, Deserialize)]
-struct ProjectInfo {
-  web_url: String,
-  last_activity_at: String,
 }
 
 async fn query_project_info(

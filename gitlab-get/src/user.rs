@@ -1,12 +1,7 @@
 use gitlab::GitlabBuilder;
 use gitlab::api::{AsyncQuery, users};
 use log::info;
-use serde::{Deserialize, Serialize};
-
-#[derive(Debug, Serialize, Deserialize)]
-pub struct Project {
-  pub path_with_namespace: String,
-}
+use slate::data::Project;
 
 pub async fn get_projects(
   user_name: String,

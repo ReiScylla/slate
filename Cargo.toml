@@ -19,4 +19,4 @@ inherits = "dev"
 
 [workspace]
 resolver = "2"
-members = ["gitlab-get", "landing-bay"]
+members = ["slate", "gitlab-get", "landing-bay"]
