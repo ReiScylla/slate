@@ -1,17 +1,35 @@
 use gitlab::GitlabBuilder;
 use gitlab::api::{AsyncQuery, users};
 use log::info;
-use slate::data::Project;
+use serde::Deserialize;
+use slate::data::ProjectListing;
+
+#[derive(Deserialize)]
+struct ProjectQuery {
+  name: String,
+  path_with_namespace: String,
+}
 
 pub async fn get_projects(
   user_name: String,
-) -> std::vec::Vec<Project> {
-  query_project(user_name).await
+) -> std::vec::Vec<ProjectListing> {
+  let queries = query_project(user_name).await;
+
+  let mut result = std::vec::Vec::new();
+
+  for query in queries {
+    result.push(ProjectListing {
+      name: query.name,
+      path: query.path_with_namespace,
+    })
+  }
+
+  result
 }
 
-pub async fn query_project(
+async fn query_project(
   user_name: String,
-) -> std::vec::Vec<Project> {
+) -> std::vec::Vec<ProjectQuery> {
   info!(
     "Getting projects belonging to user: {}",
     user_name

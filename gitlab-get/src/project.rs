@@ -1,8 +1,16 @@
 use gitlab::api::{AsyncQuery, projects};
 use gitlab::{AsyncGitlab, GitlabBuilder};
 use log::info;
-use slate::data::{Project, ProjectInfo};
+use serde::Deserialize;
+use slate::data::Project;
 
+#[derive(Deserialize)]
+struct ProjectQuery {
+  name: String,
+  // readme_url: String,
+  web_url: String,
+  last_activity_at: String,
+}
 pub async fn get_project(name: String) -> Project {
   info!("Getting project with id: {}", name);
   let client =
@@ -14,25 +22,22 @@ pub async fn get_project(name: String) -> Project {
   info!("Client acquired...");
 
   let readme_path = "README.md".to_owned();
-  let project_info =
-    query_project_info(&client, &name).await;
+  let project_query = query_project(&client, &name).await;
   let readme =
     query_file(&client, &name, readme_path).await;
 
-  println!("test.............");
-  println!("{}", readme);
-
   Project {
+    name: project_query.name,
     readme: readme,
-    url: project_info.web_url,
-    last_activity: project_info.last_activity_at,
+    url: project_query.web_url,
+    last_activity: project_query.last_activity_at,
   }
 }
 
-async fn query_project_info(
+async fn query_project(
   client: &AsyncGitlab,
   project_name: &String,
-) -> ProjectInfo {
+) -> ProjectQuery {
   info!("Getting project information...");
   let endpoint = projects::Project::builder()
     .project(project_name)
