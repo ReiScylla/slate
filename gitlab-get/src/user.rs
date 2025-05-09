@@ -14,7 +14,6 @@ pub async fn get_projects(
   user_name: String,
 ) -> std::vec::Vec<ProjectListing> {
   let queries = query_project(user_name).await;
-
   let mut result = std::vec::Vec::new();
 
   for query in queries {

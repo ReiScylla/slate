@@ -1,32 +1,43 @@
 mod project;
 mod user;
 
-#[macro_use]
-extern crate rocket;
+use axum::{Json, Router, extract::Path, routing::get};
+use slate::data::{Project, ProjectListing};
 
-#[get("/")]
-async fn index() -> String {
-  String::from("Success!")
-}
-
-#[get("/projects/<user_name>")]
-async fn get_projects(user_name: String) -> String {
+async fn get_projects(
+  Path(user_name): Path<String>,
+) -> Json<std::vec::Vec<ProjectListing>> {
   let projects = user::get_projects(user_name).await;
 
-  serde_json::to_string(&projects).unwrap()
+  Json(projects)
 }
 
-#[get("/project/<project_name>")]
-async fn project_single(project_name: String) -> String {
+async fn project_single(
+  Path(project_name): Path<String>,
+) -> Json<Project> {
   let project = project::get_project(project_name).await;
-
-  serde_json::to_string(&project).unwrap()
+  Json(project)
 }
 
-#[launch]
-fn rocket() -> _ {
-  rocket::build().mount(
-    "/",
-    routes![index, project_single, get_projects],
-  )
+// basic handler that responds with a static string
+async fn root() -> &'static str {
+  "Success!"
+}
+
+#[tokio::main]
+async fn main() {
+  let app = Router::new()
+    .route("/", get(root))
+    .route("/project/{project_name}", get(project_single))
+    .route("/projects/{user_name}", get(get_projects));
+
+  let listener =
+    tokio::net::TcpListener::bind("127.0.0.1:3000")
+      .await
+      .unwrap();
+  println!(
+    "listening on {}",
+    listener.local_addr().unwrap()
+  );
+  axum::serve(listener, app).await.unwrap();
 }

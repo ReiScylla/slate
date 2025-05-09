@@ -21,7 +21,7 @@ pub fn Layout() -> Element {
 
   let project = use_resource(move || async move {
     let endpoint =
-      "http://127.0.0.1:8000/project/reiscylla%2Fcassie";
+      "http://127.0.0.1:3000/project/reiscylla%2Fcassie";
 
     reqwest::Client::new()
       // Since breed is read inside the async closure, the resource will subscribe to the signal
