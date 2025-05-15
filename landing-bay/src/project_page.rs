@@ -51,14 +51,13 @@ pub fn Layout() -> Element {
           },
           Err(err) => rsx! {
             "Failed to fetch response: {err}"
-            div { "{err.is_body()}" }
-            div { "{err.is_builder()}" }
-            // div{ "{err.is_connect()}"}
-            div { "{err.is_decode()}" }
-            div { "{err.is_redirect()}" }
-            div { "{err.is_request()}" }
-            div { "{err.is_status()}" }
-            div { "{err.is_timeout()}" }
+            div { "body: {err.is_body()}" }
+            div { "builder: {err.is_builder()}" }
+            div { "decode: {err.is_decode()}" }
+            div { "redirect: {err.is_redirect()}" }
+            div { "request: {err.is_request()}" }
+            div { "status: {err.is_status()}" }
+            div { "timeout: {err.is_timeout()}" }
           },
       }
     } else {
