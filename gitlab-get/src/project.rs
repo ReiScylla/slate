@@ -1,8 +1,7 @@
-use gitlab::api::{AsyncQuery, projects};
-use gitlab::{AsyncGitlab, GitlabBuilder};
 use log::info;
 use serde::Deserialize;
 use slate::data::Project;
+use slate::url_string::escape_slashes;
 
 #[derive(Deserialize)]
 struct ProjectQuery {
@@ -11,65 +10,49 @@ struct ProjectQuery {
   web_url: String,
   last_activity_at: String,
 }
-pub async fn get_project(name: String) -> Project {
+pub async fn get_project(name: String) -> Result<Project, anyhow::Error> {
   info!("Getting project with id: {}", name);
-  let client =
-    GitlabBuilder::new_unauthenticated("gitlab.com")
-      .build_async()
-      .await
-      .unwrap();
 
-  info!("Client acquired...");
 
   let readme_path = "README.md".to_owned();
-  let project_query = query_project(&client, &name).await;
+  let project_query = query_project( name.clone()).await?;
   let readme =
-    query_file(&client, &name, readme_path).await;
+    query_file( name, readme_path).await?;
 
-  Project {
+  Ok(Project {
     name: project_query.name,
     readme: readme,
     url: project_query.web_url,
     last_activity: project_query.last_activity_at,
-  }
+  })
 }
 
 async fn query_project(
-  client: &AsyncGitlab,
-  project_name: &String,
-) -> ProjectQuery {
+  project_name: String,
+) -> Result<ProjectQuery, anyhow::Error> {
   info!("Getting project information...");
-  let endpoint = projects::Project::builder()
-    .project(project_name)
-    .build()
-    .unwrap();
 
-  info!("Found project info.");
+  let url = format!("https://gitlab.com/api/v4/projects/{}", escape_slashes(project_name));
 
-  endpoint.query_async(client).await.unwrap()
+  let request = reqwest::get(&url).await?.json::<ProjectQuery>().await?;
+
+  Ok(ProjectQuery{
+    name: request.name,
+    web_url: request.web_url,
+    last_activity_at: request.last_activity_at,
+  })
+
 }
 
 async fn query_file(
-  client: &AsyncGitlab,
-  project_name: &String,
+  project_name: String,
   file_path: String,
-) -> String {
+) -> Result<String, anyhow::Error> {
   info!("Getting project readme...");
 
-  let endpoint =
-    projects::repository::files::FileRaw::builder()
-      .project(project_name)
-      .file_path(file_path)
-      .ref_("HEAD")
-      .build()
-      .unwrap();
+  let url = format!("https://gitlab.com/api/v4/projects/{}/repository/files/{}/raw", escape_slashes(project_name), escape_slashes(file_path));
 
-  info!("Found readme.");
+  let response = reqwest::get(url).await?.text().await?;
+  Ok(response)
 
-  let raw_data = gitlab::api::raw(endpoint)
-    .query_async(client)
-    .await
-    .unwrap();
-  String::from_utf8(raw_data).unwrap()
-  // let temp = endpoint.query_async(client).await.unwrap();
 }
