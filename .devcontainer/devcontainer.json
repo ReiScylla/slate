@@ -2,10 +2,8 @@
   "name": "js-build",
   "build": {
     "dockerfile": "Dockerfile",
-    "args": {
-      "USERNAME": "${localEnv:USER}",
-    }
   },
+  "containerUser": "node",
   "forwardPorts": [
     3000
   ],
