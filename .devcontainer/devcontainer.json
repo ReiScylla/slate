@@ -1,14 +1,13 @@
 {
-  "name": "rust-build",
-  "dockerComposeFile": [
-    "docker-compose.yaml"
-  ],
-  "service": "build",
-  "workspaceFolder": "/workspace",
-  "shutdownAction": "stopCompose",
-  "containerUser": "${localEnv:USER}",
+  "name": "js-build",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "args": {
+      "USERNAME": "${localEnv:USER}",
+    }
+  },
   "forwardPorts": [
-    8080
+    3000
   ],
   "customizations": {
     "vscode": {
@@ -17,13 +16,6 @@
         "editorconfig.editorconfig",
         "seatonjiang.gitmoji-vscode",
         "ms-azuretools.vscode-docker",
-        "rust-lang.rust-analyzer",
-        "tamasfe.even-better-toml",
-        "fill-labs.dependi",
-        "usernamehw.errorlens",
-        "dioxuslabs.dioxus",
-        "redhat.vscode-yaml",
-        "gitlab.gitlab-workflow"
       ]
     }
   }

@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+:root {
+  --background-rgb: 214, 219, 220;
+  --foreground-rgb: 0, 0, 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --margin-color: #4c3d2d;
+    --background-rgb: #2b231b;
+    --foreground-rgb: #ece8d5;
+  }
+}
+
+body {
+  background: var(--background-rgb);
+  color: var(--foreground-rgb);
+}
