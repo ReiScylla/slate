@@ -14,6 +14,7 @@
         "editorconfig.editorconfig",
         "seatonjiang.gitmoji-vscode",
         "ms-azuretools.vscode-docker",
+        "bradlc.vscode-tailwindcss"
       ]
     }
   }
