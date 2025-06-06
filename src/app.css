@@ -1,3 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fleur+De+Leah&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Funnel+Sans:ital,wght@0,300..800;1,300..800&display=swap');
 @import "tailwindcss";
 
 :root {
@@ -7,13 +10,26 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --margin-color: #4c3d2d;
-    --background-rgb: #2b231b;
     --foreground-rgb: #ece8d5;
+    --accent-color-dark-active: #4c3d2d;
+    --accent-color-dark-inactive: #805a32;
+    --background-accent: #4c3d2d;
+    --background-text: #beaa9d;
+    --background-primary: #2b231b;
+    --border-accent: #2b231b;
+
+    --font-primary: Tinos;
+    --font-primary: Tinos;
+    --font-sans: Funnel Sane;
+    --font-color-primary: #ece8d5;
+    --font-color-faded: #a5a190;
+
+    --font-serif: var(--font-primary)
   }
 }
 
 body {
-  background: var(--background-rgb);
+  background: var(--background-primary);
   color: var(--foreground-rgb);
+  font-family: var(--font-sans);
 }
