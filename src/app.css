@@ -15,21 +15,22 @@
     --accent-color-dark-inactive: #805a32;
     --background-accent: #4c3d2d;
     --background-text: #beaa9d;
+    --background-text-accent: #d8cdc6;
     --background-primary: #2b231b;
     --border-accent: #2b231b;
 
     --font-primary: Tinos;
     --font-primary: Tinos;
     --font-sans: Funnel Sane;
-    --font-color-primary: #ece8d5;
+    --font-color-primary: #000000;
     --font-color-faded: #a5a190;
-
+    --font-color-secondary: #ffffff;
     --font-serif: var(--font-primary)
   }
 }
 
 body {
   background: var(--background-primary);
-  color: var(--foreground-rgb);
+  color: var(--font-color-primary);
   font-family: var(--font-sans);
 }
