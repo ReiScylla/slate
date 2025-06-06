@@ -1,16 +1,8 @@
 import Profile from "~/components/about/Profile";
 import Portal from "~/components/Portal";
 import "./index.css";
-import { onMount, createSignal } from "solid-js"
 
 export default function About() {
-
-  const [count, setCount] = createSignal(0);
-
-  onMount(() => {
-    setCount(2);
-  })
-
   return (
     <main>
       <Portal>
