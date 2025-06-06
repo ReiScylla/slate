@@ -8,7 +8,7 @@ interface ParentProp {
 export default function Portal(props: ParentProp) {
   const childComponents = children(() => props.children);
   return (
-    <div class="w-3/4 place-self-center bg-(--background-text) px-10 pt-20 pb-10">
+    <div class="place-self-center min-w-4xl bg-(--background-text) p-10 mt-35 mx-32 mb-32 rounded-xl">
       {childComponents()}
     </div>
   );
