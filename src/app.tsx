@@ -9,7 +9,10 @@ export default function App() {
     <Router
       root={props => (
         <>
-          <Nav />
+          <div class="fixed top-0 z-20 w-full">
+
+            <Nav />
+          </div>
           <Suspense>{props.children}</Suspense>
         </>
       )}
