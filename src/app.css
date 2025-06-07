@@ -1,6 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Fleur+De+Leah&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Funnel+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+@import "https://www.nerdfonts.com/assets/css/webfont.css";
 @import "tailwindcss";
 
 :root {
@@ -22,8 +23,8 @@
     --font-primary: Tinos;
     --font-primary: Tinos;
     --font-sans: Funnel Sane;
-    --font-color-primary: #000000;
-    --font-color-faded: #a5a190;
+    --font-color-primary: #201c17;
+    --font-color-faded: #47433e;
     --font-color-secondary: #ffffff;
     --font-serif: var(--font-primary)
   }
@@ -33,4 +34,8 @@ body {
   background: var(--background-primary);
   color: var(--font-color-primary);
   font-family: var(--font-sans);
+}
+
+#icon {
+  font-family: var(--font-icon)
 }
