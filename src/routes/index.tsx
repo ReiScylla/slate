@@ -3,18 +3,18 @@ import Hero from "~/components/hero/Hero";
 import About from "~/components/about/About";
 import Projects from "~/components/projects/Projects";
 import Contact from "~/components/contact/Contact";
+import PageDivider from "~/components/PageDivider";
 
 export default function Home() {
   return (
     <main>
       <Hero />
-      <div class="shadow-xl/50">
-        <About />
-      </div>
+      <PageDivider />
+      <About />
+      <PageDivider />
       <Projects />
-      <div class="shadow-xl/50">
-        <Contact />
-      </div>
+      <PageDivider />
+      <Contact />
     </main>
   );
 }
