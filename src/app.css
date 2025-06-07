@@ -11,31 +11,29 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --foreground-rgb: #ece8d5;
-    --accent-color-dark-active: #4c3d2d;
-    --accent-color-dark-inactive: #805a32;
-    --background-accent: #4c3d2d;
+    --background-color: #4c3d2d;
+    --background-text: #a09483;
+    --background-accent: #978e7a;
+
     --background-text: #beaa9d;
     --background-text-accent: #d8cdc6;
-    --background-primary: #2b231b;
+
     --border-accent: #2b231b;
 
     --font-primary: Tinos;
-    --font-primary: Tinos;
+    --font-accent: Fleur De Leah;
     --font-sans: Funnel Sane;
-    --font-color-primary: #201c17;
-    --font-color-faded: #47433e;
+    --font-color-primary: #dfcfb9;
+    --font-color-faded: #a18d72;
     --font-color-secondary: #ffffff;
-    --font-serif: var(--font-primary)
+    --font-color-accent: #d3d3d3;
   }
 }
 
-body {
-  background: var(--background-primary);
+body{
   color: var(--font-color-primary);
-  font-family: var(--font-sans);
 }
 
-#icon {
-  font-family: var(--font-icon)
+.background-fade{
+  backdrop-filter: blur(var(--blur-lg)) brightness(50%) sepia(60%);
 }
