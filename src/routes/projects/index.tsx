@@ -1,13 +1,12 @@
-import { A } from "@solidjs/router";
-import Sidebar from "~/components/project/Sidebar";
-import { Separator } from "@kobalte/core/separator";
-
+import Portal from "~/components/Portal";
 
 export default function Projects() {
-    return (
-        <main>
-            < Sidebar />
-        </main>
-    );
+  return (
+    <main>
+      <Portal>
+        < Sidebar />
+      </Portal>
+    </main>
+  );
 
 }
