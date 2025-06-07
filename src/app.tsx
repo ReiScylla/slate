@@ -7,10 +7,9 @@ import "./app.css";
 export default function App() {
   return (
     <Router
-      root={props => (
+      root={(props) => (
         <>
-          <div class="fixed top-0 z-20 w-full">
-
+          <div class="absolute top-0 z-1 w-full">
             <Nav />
           </div>
           <Suspense>{props.children}</Suspense>
