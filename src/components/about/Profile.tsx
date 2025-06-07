@@ -1,5 +1,4 @@
 import { Image } from "@kobalte/core/image";
-import "./Profile.css";
 import { Link } from "@kobalte/core/link";
 
 export default function Profile() {
@@ -11,7 +10,7 @@ export default function Profile() {
       <div class="flex-col">
         <Image fallbackDelay={600} class="drop-shadow-xl/50">
           <Image.Img
-            class=""
+            class="justify-self-center"
             src="/images/profile.svg"
             alt="Rei Weeks"
           />
