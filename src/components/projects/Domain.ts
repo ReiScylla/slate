@@ -7,4 +7,6 @@ export enum Domain {
   typescript = "",
   embedded = "",
   yaml = "",
+  solidjs = "",
+  tailwind = "󱏿",
 }
