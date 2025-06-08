@@ -3,13 +3,42 @@
   {
     "name": "slate",
     "description": "Repository used to render this page.",
-    "domains": ["typescript"]
+    "domains": ["typescript"],
+    "link": "https://gitlab.com/reiscylla/slate"
   },
   {
     "name": "sph-v2",
     "description": "Sandbox particle simulation to understand and mimic fluid dynamics.",
-    "domains": ["cpp", "docker"]
+    "domains": ["cpp", "graphics", "docker"],
+    "link": "https://gitlab.com/reiscylla/sph-v2"
+  },
+  {
+    "name": "atropos",
+    "description": "Personal home server IaC.",
+    "domains": ["docker", "yaml", "networking"],
+    "link": "https://gitlab.com/reiscylla/atropos"
+  },
+  {
+    "name": "game of life",
+    "description": "A recreation of Conway's Game of Life.",
+    "domains": ["cpp", "graphics", "docker"],
+    "link": "https://gitlab.com/reiscylla/game-of-life"
+  },
+  {
+    "name": "cassie",
+    "description": "Firware written to enable an ESP-32 to function as a music player.",
+    "domains": ["rust", "embedded"],
+    "link": "https://gitlab.com/reiscylla/cassie"
+  },
+  {
+    "name": "bgfx test",
+    "description": "Just meant to be a sandbox environment to practice and learnd BGFX functionality.",
+    "domains": ["cpp", "graphics", "docker"],
+    "link": "https://gitlab.com/reiscylla/bgfx-test"
   }
+
+
+
 
 ]
 
