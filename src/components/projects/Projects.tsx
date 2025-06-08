@@ -1,16 +1,17 @@
 import Project from "~/components/projects/Project";
-import { ProjectData } from "./ProjectData";
-import { Domain } from "./Domain";
 import projectList from "./ProjectList.json";
-import { For } from "solid-js";
+import { For, createResource } from "solid-js";
+import { onMount } from "solid-js";
 
 export default function Projects() {
   return (
     <>
-      <div class="bg-(--background-color-alternate) p-15">
+      <div class="bg-(--background-color-alternate) p-10">
         <p class="text-6xl font-bold">Projects</p>
-        <div class="grid grid-flow-row auto-rows-max grid-cols-4 gap-20 p-15">
-          <For each={projectList}>{(item) => <Project data={item} />}</For>
+        <div class="m-20 rounded-2xl bg-[url(/images/background.jpg)] bg-cover bg-fixed">
+          <div class="background-fade flex gap-20 overflow-x-auto rounded-2xl p-20 shadow-xl/20">
+            <For each={projectList}>{(item) => <Project data={item} />}</For>
+          </div>
         </div>
       </div>
     </>
