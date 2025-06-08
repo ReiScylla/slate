@@ -8,13 +8,21 @@ import PageDivider from "~/components/PageDivider";
 export default function Home() {
   return (
     <main>
-      <Hero />
+      <div id="hero">
+        <Hero />
+      </div>
       <PageDivider />
-      <About />
+      <div id="about">
+        <About />
+      </div>
       <PageDivider />
-      <Projects />
+      <div id="projects">
+        <Projects />
+      </div>
       <PageDivider />
-      <Contact />
+      <div id="contact">
+        <Contact />
+      </div>
     </main>
   );
 }
