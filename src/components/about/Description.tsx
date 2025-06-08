@@ -2,16 +2,12 @@ export default function About() {
   return (
     <>
       <p>
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer eu
-        dictum nisi, maximus vestibulum mi. Integer magna magna, semper eu arcu
-        sit amet, imperdiet vehicula erat. Vivamus risus augue, scelerisque a
-        nisi nec, tempus viverra leo. Donec eget aliquam neque. Nam tincidunt
-        magna justo, vitae vehicula diam suscipit a. Suspendisse placerat est
-        quis ultricies convallis. Nulla sollicitudin posuere augue, et egestas
-        lorem sodales sit amet. Integer faucibus luctus augue. Sed sit amet
-        blandit risus, in semper arcu. Suspendisse potenti. Donec ac dictum
-        urna. Vivamus vitae purus at erat consequat suscipit eget sit amet
-        felis.
+        I’m someone who loves collecting skills and exploring all kinds of
+        technology, both digital and analog. I have a strong background in
+        software development and leverage those philosophies across other areas
+        and activities. My primary hobbies include video games, photography and
+        dancing. Outside of that, I fill my time with various kinds of music to
+        stay busy.
       </p>
     </>
   );
