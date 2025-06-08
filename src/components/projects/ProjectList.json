@@ -3,7 +3,7 @@
   {
     "name": "slate",
     "description": "Repository used to render this page.",
-    "domains": ["typescript"],
+    "domains": ["typescript", "solidjs", "tailwind"],
     "link": "https://gitlab.com/reiscylla/slate"
   },
   {
