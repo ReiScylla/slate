@@ -29,6 +29,7 @@
     --font-color-accent: #d3d3d3;
   }
 }
+html { scroll-behavior: smooth; }
 
 body{
   color: var(--font-color-primary);
