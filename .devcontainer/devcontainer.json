@@ -15,7 +15,8 @@
         "seatonjiang.gitmoji-vscode",
         "ms-azuretools.vscode-docker",
         "bradlc.vscode-tailwindcss",
-        "dbaeumer.vscode-eslint"
+        "dbaeumer.vscode-eslint",
+        "streetsidesoftware.code-spell-checker"
       ]
     }
   }
