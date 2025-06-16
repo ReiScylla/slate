@@ -15,7 +15,7 @@
   {
     "name": "atropos",
     "description": "Personal home server IaC.",
-    "domains": ["docker", "yaml", "networking"],
+    "domains": ["docker", "networking"],
     "link": "https://gitlab.com/reiscylla/atropos"
   },
   {
